@@ -6,7 +6,7 @@ export default function SignupForm({ compact = false, placement }: { compact?: b
   async function submit(e: React.FormEvent) {
     e.preventDefault(); setState("loading");
     track("signup_submitted", { placement: placement ?? (compact ? "footer" : "hero") });
-    const r = await fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) });
+    const r = await fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, placement: placement ?? (compact ? "footer" : "hero") }) });
     const d = await r.json().catch(() => ({}));
     if (r.ok) { setState("done"); setMsg("Check your inbox and click the link to confirm."); } else { setState("error"); setMsg(d.error ?? "Something went wrong."); }
   }

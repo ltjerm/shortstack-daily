@@ -77,6 +77,8 @@ a:hover .arr,button:hover .arr{transform:translateX(4px)}
 .sub mark{white-space:nowrap;color:var(--ink);font-weight:600;padding:.05em .25em;border-radius:5px;background:linear-gradient(var(--cobalt),var(--cobalt)) 0 0/0% 100% no-repeat;animation:mark .8s var(--ease) 1.4s forwards}
 .fine{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;color:var(--muted)}
 .fine span::before{content:"✓ ";color:var(--cobalt);font-weight:700}
+.proof{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;font-size:13px;color:var(--ink,inherit)}
+.proof-dot{width:8px;height:8px;border-radius:50%;background:var(--cobalt);display:inline-block}
 
 /* hero stack */
 .stack-wrap{position:relative;transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease)}

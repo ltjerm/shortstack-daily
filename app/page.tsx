@@ -15,8 +15,22 @@ function Tape({ items, tone }: { items: string[]; tone: string }) {
   const run = [...items, ...items];
   return (<div className={`tape tape-${tone}`}><div className="tape-track">{[0, 1].map(k => (<div key={k} className="tape-run">{run.map((t, i) => (<span key={i} className="tape-item">{t}<span className="tape-star">✳</span></span>))}</div>))}</div></div>);
 }
+// Social-proof line under the hero form (site test started Nov 30, 2026; placement home_hero_proof).
+function shipStreak(issues: { date: string }[]) {
+  const parse = (d: string) => Date.parse(d.replace(/^\w+,\s*/, "") + " 12:00 UTC");
+  const first = issues[issues.length - 1], last = issues[0];
+  if (!first || !last) return null;
+  const a = parse(first.date), b = parse(last.date);
+  if (isNaN(a) || isNaN(b)) return null;
+  let weekdays = 0;
+  for (let t = a; t <= b; t += 864e5) { const wd = new Date(t).getUTCDay(); if (wd !== 0 && wd !== 6) weekdays++; }
+  const since = new Date(a).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  return { count: issues.length, since, everyWeekday: weekdays === issues.length };
+}
 export default function Home() {
-  const latest = getIssues()[0];
+  const issues = getIssues();
+  const latest = issues[0];
+  const streak = shipStreak(issues);
   return (<main>
     <section className="hero">
       <div className="hero-copy">
@@ -27,7 +41,8 @@ export default function Home() {
           <span className="line last" style={{ ["--l" as string]: 2 }}><span><i className="serif squig">ten minutes.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden><path pathLength={1} d="M3 15C40 5 70 5 104 13s68 9 100-1 62-7 93 2" /></svg></i></span></span>
         </h1>
         <p className="sub fade-up" style={{ ["--delay" as string]: "550ms" }}>Each one comes with a <mark>try-it-in-10-minutes</mark> step. Skip the news firehose and get something you can actually try before your coffee&apos;s cold. <strong>Get 50 vibe-coding prompts free</strong> when you join.</p>
-        <div id="subscribe" className="fade-up" style={{ ["--delay" as string]: "700ms" }}><SignupForm placement="home_hero" /></div>
+        <div id="subscribe" className="fade-up" style={{ ["--delay" as string]: "700ms" }}><SignupForm placement="home_hero_proof" /></div>
+        {streak && latest && <p className="proof mono fade-up" style={{ ["--delay" as string]: "760ms" }}><span className="proof-dot" aria-hidden />{streak.count} issues shipped{streak.everyWeekday ? `, every weekday since ${streak.since}` : ` since ${streak.since}`} · <a href={`/archive/${latest.slug}`} className="ul">Read a sample issue →</a></p>}
         <p className="fine mono fade-up" style={{ ["--delay" as string]: "820ms" }}><span><a href="/prompts" className="ul">Get 50 vibe-coding prompts free</a></span><span>Free</span><span>3-minute read</span><span>No spam, double opt-in</span></p>
       </div>
       {latest && <HeroStack issue={latest} />}
