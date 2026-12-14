@@ -3,15 +3,17 @@ import JsonLd from "@/components/JsonLd";
 import SignupForm from "@/components/SignupForm";
 import { SITE } from "@/lib/site";
 
-const TITLE = "Best AI coding tools (Nov 23, 2026 update)";
-const DESC = "Sourced comparison of Claude Code, Cursor, GitHub Copilot, OpenAI Codex and OpenCode as of Nov 23, 2026: where each runs, current plans and prices from official pricing pages, latest CLI versions, plus the coding models, agent tools and security advisories covered in Short Stack Daily.";
+const TITLE = "Best AI coding tools (Dec 14, 2026 update)";
+const SEO_TITLE = "Best AI Coding Tools (December 2026): Checked Dec 14 — Claude Code, Grok Build (Cursor), GitHub Copilot, Codex & OpenCode";
+const H1_DATE = "Dec 14, 2026 update";
+const DESC = "Claude Code, Grok Build (formerly Cursor), GitHub Copilot, OpenAI Codex and OpenCode compared as of Dec 14, 2026: plans and prices from official pricing pages, latest CLI versions from npm, what changed in December (GPT-6.3 Astra, Copilot Fusion, the Cursor-to-Grok Build rename), plus coding models, agent tools and security advisories from Short Stack Daily.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: SEO_TITLE,
   description: DESC,
   alternates: { canonical: `${SITE}/best-ai-coding-tools` },
-  openGraph: { title: TITLE, description: "Claude Code, Cursor, GitHub Copilot, OpenAI Codex and OpenCode compared from official pricing pages and package registries, checked Nov 23, 2026.", url: `${SITE}/best-ai-coding-tools`, type: "article", siteName: "Short Stack Daily", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Short Stack Daily" }] },
-  twitter: { card: "summary_large_image", creator: "@supjeremyyy", title: TITLE, images: ["/opengraph-image"] },
+  openGraph: { title: TITLE, description: "Claude Code, Grok Build (formerly Cursor), GitHub Copilot, OpenAI Codex and OpenCode compared from official pricing pages and npm, checked Dec 14, 2026.", url: `${SITE}/best-ai-coding-tools`, type: "article", siteName: "Short Stack Daily" },
+  twitter: { card: "summary_large_image", creator: "@supjeremyyy", title: TITLE, description: "Claude Code, Grok Build (formerly Cursor), GitHub Copilot, OpenAI Codex and OpenCode compared from official pricing pages and npm, checked Dec 14, 2026." },
 };
 
 type CoreTool = {
@@ -29,44 +31,45 @@ type CoreTool = {
   extraSource?: { label: string; url: string };
 };
 
-// Prices from each vendor's official pricing page; versions and licenses from npm and GitHub. All checked Nov 23, 2026.
+// Prices from each vendor's official pricing page; versions and licenses from npm and GitHub. All checked Dec 14, 2026.
 const compared: CoreTool[] = [
   {
     name: "Claude Code (Anthropic)",
     bestFor: "Long, multi-step agentic work from the terminal, IDE, desktop app or web",
     startsAt: "Claude Pro, $17/mo annual or $20/mo monthly (not on Free)",
-    version: "@anthropic-ai/claude-code 2.1.330 (Nov 20, 2026)",
+    version: "@anthropic-ai/claude-code 2.1.346 (Dec 11, 2026)",
     runsIn: "Terminal CLI (macOS, Linux, WSL, Windows), VS Code and Cursor extension, JetBrains plugin, Claude desktop app, web (claude.ai/code) and the Claude iOS/Android app",
-    models: "Anthropic's Claude models: Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.2. Anthropic's pricing page lists Fable on Pro as paid with usage credits, and on Max and Ultra as included up to half of the weekly limit.",
-    pricing: "Claude Code is included on Pro ($17/mo with annual billing, $20 monthly), Max ($100/mo, 5× Pro usage), Ultra ($200/mo, 10× Pro weekly usage and no 5-hour limit for verified accounts), Team and Enterprise. Not on Free. You can also pay per token with an Anthropic Console API key.",
-    notes: "Reads your codebase, edits files, runs commands and opens pull requests. Supports CLAUDE.md (or an existing AGENTS.md), skills, hooks, MCP servers, subagents, cloud and desktop scheduled tasks, and GitHub Actions/GitLab CI. Security note (Issue #19): approving a command with “Yes, and don't ask again” can save it word-for-word, secrets included, in .claude/settings.local.json; add that file to each repo's .gitignore.",
-    issue: "issue-019",
-    anchor: "pick-1",
+    models: "Anthropic's Claude models: Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.2. Anthropic's pricing page lists Fable on Pro as paid with usage credits, and on Max and Ultra as included up to half of the weekly limit. Fast mode for Opus 5.5 and Fable 5.2 runs up to 2.5x faster at 2x standard pricing.",
+    pricing: "Claude Code is included on Pro ($17/mo with annual billing, $20 monthly), Max ($100/mo, 5× Pro usage, now with $100/mo in Claude Platform API credits), Ultra ($200/mo, 10× Pro weekly usage, no 5-hour limit for verified accounts, $200/mo in API credits), Team and Enterprise. Not on Free. You can also pay per token with an Anthropic Console API key.",
+    notes: "Reads your codebase, edits files, runs commands and opens pull requests. Supports CLAUDE.md (or an existing AGENTS.md), skills, hooks, MCP servers, subagents, scheduled tasks, and GitHub Actions/GitLab CI. New Dec 13 (Issue #44): the VS Code extension can read your recent integrated-terminal commands, their output and your open tabs; permission rules can require approval or switch it off. Security note (Issue #19): approving a command with “Yes, and don't ask again” can save it word-for-word, secrets included, in .claude/settings.local.json; add that file to each repo's .gitignore.",
+    issue: "issue-044",
+    anchor: "pick-2",
     source: "https://code.claude.com/docs/en/overview",
     extraSource: { label: "Pricing ↗", url: "https://claude.com/pricing" },
   },
   {
-    name: "Cursor",
+    name: "Grok Build (formerly Cursor)",
     bestFor: "An AI-first editor plus cloud agents that work on branches while you do something else",
-    startsAt: "Free; Plus $8/mo (Grok models only); Premium $30/mo",
-    version: "Editor and CLI auto-update; no public package version to pin",
-    runsIn: "AI code editor (macOS, Windows, Linux), CLI, and Cloud agents",
-    models: "Grok models are included in plan usage. Third-party models (Anthropic, OpenAI, Google and others) are available on Premium and above at API list price, billed separately by usage. Plus is Grok-only.",
-    pricing: "Individual: Free ($0, limited), Plus ($8/mo), Premium ($30/mo, 4× Plus usage), Super ($100/mo, 15× Plus), Ultra ($200/mo, 50× Plus). Teams from $30/user/mo; Enterprise custom.",
-    notes: "Premium and above add Cloud agents and automations, code hosting via Origin, AI code reviews via Bugbot, and third-party models at API list price. Teams plans add a team marketplace for internal rules, skills and plugins.",
+    startsAt: "Free; Plus $8/mo; Premium $30/mo (cloud agents)",
+    version: "Desktop app and TUI auto-update; no public package version to pin",
+    runsIn: "Grok Build desktop app (formerly the Cursor editor), Grok Build TUI in the terminal, web, cloud agents, plus Slack, GitHub and Linear via @Build",
+    models: "Grok models are included in plan usage. Third-party models (Anthropic, OpenAI, Google and open models) are available at API list prices, billed separately; the pricing page shows that on Premium, Super and Ultra.",
+    pricing: "Self-serve plans on grok.com/pricing: Free ($0, limited agent requests), Plus ($8/mo), Premium ($30/mo, 4× Plus usage), Super ($100/mo, 15× Plus), Ultra ($200/mo, 50× Plus). Business and enterprise plans through sales.",
+    notes: "Cursor was renamed Grok Build on Nov 30, 2026 after SpaceX completed its acquisition of Cursor in August. The editor became the Grok Build desktop app and the IDE, agent sessions and third-party models work as before; the Grok Build TUI now runs Cursor's agent harness and can import Claude Code settings with /import-claude. Since Dec 7, tag @Build instead of @Cursor in Slack, GitHub, Linear and Jira. Premium and above add cloud agents and automations, code hosting via Origin and AI code review. cursor.com/pricing now redirects to grok.com/pricing.",
     issue: "issue-006",
-    source: "https://cursor.com/pricing",
+    source: "https://grok.com/news/cursor-is-now-grok-build",
+    extraSource: { label: "Pricing ↗", url: "https://grok.com/pricing" },
   },
   {
     name: "GitHub Copilot",
     bestFor: "Teams that live on GitHub and want one assistant across many editors",
     startsAt: "Free (2,000 completions/mo); Pro $10/mo",
-    version: "@github/copilot (Copilot CLI) 1.0.114 (Nov 18, 2026)",
+    version: "@github/copilot (Copilot CLI) 1.0.125 (Dec 11, 2026)",
     runsIn: "GitHub.com and GitHub Mobile, VS Code, Visual Studio, JetBrains IDEs, Xcode, Neovim, Eclipse, Zed, Raycast, SQL Server Management Studio and the Copilot CLI",
-    models: "Model selection on paid plans; Pro+ adds premium models, including Anthropic's Opus. MAI Code 2 Flash is listed for every plan including Free (Issue #26).",
-    pricing: "Free ($0: 2,000 completions a month plus limited chat and agent use), Pro ($10/mo, $15 of GitHub AI Credits), Pro+ ($39/mo, $70 of credits), Max ($100/mo, $200 of credits). Business $19 and Enterprise $39 per seat per month. 1 credit = $0.01.",
-    notes: "Code completions and next-edit suggestions don't use credits and stay unlimited on paid plans; chat, agent mode, code review, Copilot in the cloud and the CLI draw down AI Credits. Pro and up can assign issues to Copilot to open a pull request and use third-party agents (Claude Code and Codex) inside Copilot.",
-    issue: "issue-026",
+    models: "Copilot Fusion (generally available, Issue #40) picks the model for each turn: Fusion Standard on every plan including Free, Fusion High and Max on Pro+ and Max. Manual model selection on paid plans; Pro+ adds premium models, including Anthropic's Opus. Free lists Haiku 4.5, GPT-5 mini and MAI Code 2 Flash among others.",
+    pricing: "Free ($0: 2,000 completions a month plus limited chat and agent use), Pro ($10/mo, $15 of GitHub AI Credits), Pro+ ($39/mo, $70 of credits), Max ($100/mo, $200 of credits). Business $19 and Enterprise $39 per granted seat per month. 1 credit = $0.01.",
+    notes: "Code completions and next-edit suggestions don't use credits and stay unlimited on paid plans; chat, agent mode, code review, Copilot in the cloud and the CLI draw down AI Credits. Pro and up can assign issues to Copilot to open a pull request and use third-party agents (Claude Code and Codex) inside Copilot. Since Dec 3, Copilot code review can also flag vulnerable dependencies and out-of-policy licenses in a PR (public preview, off by default, uses credits; Issue #38).",
+    issue: "issue-040",
     anchor: "pick-2",
     source: "https://github.com/features/copilot/plans",
     extraSource: { label: "Plan docs ↗", url: "https://docs.github.com/en/copilot/get-started/plans" },
@@ -74,28 +77,28 @@ const compared: CoreTool[] = [
   {
     name: "OpenAI Codex",
     bestFor: "ChatGPT subscribers who want a local CLI plus cloud tasks and GitHub code review",
-    startsAt: "Free/Go (GPT-6 Luna in the desktop app, rolling out); Plus $20/mo",
-    version: "@openai/codex (Codex CLI, Apache-2.0) 0.171.0 (Nov 20, 2026)",
+    startsAt: "Free and Go ($8/mo) with GPT-6 Luna in the desktop app (rolling out); Plus $20/mo",
+    version: "@openai/codex (Codex CLI, Apache-2.0) 0.177.4 (Dec 12, 2026)",
     runsIn: "Codex desktop app, terminal CLI, IDE extension, web and iOS, plus cloud tasks, GitHub code review and Slack/Linear integrations",
-    models: "OpenAI models including GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Sol, GPT-6.1 Terra and GPT-6 Luna, per OpenAI's Codex pricing page. API-key sessions get whatever models your key can use.",
-    pricing: "Included in ChatGPT Free and Go (GPT-6 Luna in the desktop app, subject to rollout), Plus ($20/mo), Pro ($100, $200 or $500/mo; Pro has no 5-hour limit), Business, Edu and Enterprise. Or pay API prices with an API key (CLI, SDK and IDE only; no cloud features). GPT-6.2 Sol via usage-based billing: $2/$0.10/$10 per million input/cached/output tokens.",
-    notes: "API-key mode suits CI but has no GitHub code review or Slack. Plus gets an estimated 17–180 local GPT-6.2 Sol messages per 5 hours (OpenAI's estimate; varies by task). GPT-6.2 Astra and Sol launched Nov 17 (Issue #26).",
-    issue: "issue-026",
+    models: "OpenAI models. The Plus plan lists GPT-6.3 Astra, GPT-6.2 Sol and GPT-6 Luna; OpenAI's usage table also covers GPT-6.2 Astra, GPT-6.1 Sol, GPT-6.1 Terra and GPT-6 Sol. API-key sessions get whatever models your key can use.",
+    pricing: "Included in ChatGPT Free and Go ($8/mo; GPT-6 Luna in the desktop app, subject to rollout), Plus ($20/mo), Pro ($100, $200 or $500/mo; no 5-hour limit), Business ($20/user/mo billed annually for 2+ users, $25 monthly), Edu and Enterprise. Or pay API prices with an API key (CLI, SDK and IDE only; no cloud features). Usage-based billing: GPT-6.3 Astra $8/$0.40/$40 and GPT-6.2 Sol $2/$0.10/$10 per million input/cached/output tokens.",
+    notes: "API-key mode suits CI but has no GitHub code review or Slack. OpenAI estimates Plus gets 18–150 local GPT-6.3 Astra messages or 17–180 GPT-6.2 Sol messages per 5 hours (varies by task). GPT-6.3 Astra launched Dec 11 with audio/video input (Issue #44). The Capture plugin records screenshots or videos of your running app for a PR (Issue #40).",
+    issue: "issue-044",
     anchor: "pick-1",
     source: "https://developers.openai.com/codex/pricing/",
-    extraSource: { label: "Plus price ↗", url: "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus" },
+    extraSource: { label: "GPT-6.3 Astra ↗", url: "https://openai.com/index/introducing-gpt-6-3-astra/" },
   },
   {
     name: "OpenCode",
     bestFor: "Open source, any model provider, or local models",
     startsAt: "Free (MIT); you pay your model provider",
-    version: "opencode-ai 1.19.6 (Nov 17, 2026)",
-    runsIn: "Open-source terminal TUI, desktop app (beta: macOS, Windows, Linux), and IDE and web clients",
-    models: "Provider-agnostic: opencode.ai says it works with 200+ providers, including Claude, GPT and Gemini, or local models.",
-    pricing: "Free and open source under the MIT license (github.com/anomalyco/opencode, 228,762 stars on Nov 23, 2026). You pay model providers directly.",
+    version: "opencode-ai 1.19.6 (Nov 17, 2026; still the latest on npm Dec 14)",
+    runsIn: "Open-source terminal TUI, desktop app (macOS, Windows, Linux), phone and SDK, per opencode.ai",
+    models: "Provider-agnostic: opencode.ai says you can start with free models or bring any of 200+ providers, including Claude, GPT and Gemini, or local models. Google AI Ultra subscribers get a separate Gemini 4 allowance inside OpenCode in a pilot through Jan 9, 2027 (Issue #42).",
+    pricing: "Free and open source under the MIT license (github.com/anomalyco/opencode, 233,011 stars on Dec 14, 2026). You pay model providers directly.",
     notes: "Two built-in agents you switch with Tab: build (full access) and plan (read-only), plus a general subagent. OpenCode Browse (Nov 7, Issue #19) adds an MCP server and Chromium extension so agents can drive your signed-in browser. Security note (Issue #4): an Oct 16 intrusion on a legacy Console system may have exposed provider keys saved in ~1.4% of hosted Console workspaces; locally stored keys were not involved.",
-    issue: "issue-019",
-    anchor: "pick-3",
+    issue: "issue-042",
+    anchor: "pick-1",
     source: "https://github.com/anomalyco/opencode",
     extraSource: { label: "opencode.ai ↗", url: "https://opencode.ai" },
   },
@@ -103,7 +106,7 @@ const compared: CoreTool[] = [
 
 const shortAnswer: [string, string][] = [
   ["Want long, multi-step agentic work from the terminal", "Claude Code"],
-  ["Want a full AI editor with cloud agents", "Cursor"],
+  ["Want a full AI editor with cloud agents", "Grok Build (formerly Cursor)"],
   ["Already live on GitHub, or need a free tier", "GitHub Copilot"],
   ["Already pay for ChatGPT", "OpenAI Codex"],
   ["Want open source with any model, including local", "OpenCode"],
@@ -111,6 +114,20 @@ const shortAnswer: [string, string][] = [
 
 type Tool = { name: string; what: string; facts: string; issue: string; anchor?: string; source: string };
 const groups: { h: string; tools: Tool[] }[] = [
+  { h: "New in December 2026", tools: [
+    { name: "GPT-6.3 Astra (OpenAI)", what: "OpenAI's new frontier model in ChatGPT, Codex and the API: first Astra with direct audio and video input, plus a Persistent mode that keeps working on one request for hours (up to 24 in the API beta).", facts: "Released Dec 11, 2026. Codex usage-based price $8/$0.40/$40 per million input/cached/output tokens, same as GPT-6.2 Astra. 67.3% on Terminal-Bench 4.1 is OpenAI's number.", issue: "issue-044", anchor: "pick-1", source: "https://openai.com/index/introducing-gpt-6-3-astra/" },
+    { name: "Claude Code in VS Code reads your terminal and tabs", what: "Ask “why did my build fail?” without pasting the error: the extension can look up recent integrated-terminal commands, their output and your open tabs.", facts: "Since Dec 13, 2026. Auto, Plan and Bypass modes may look without asking; Manual and Accept edits ask first. Not available with third-party providers or telemetry off.", issue: "issue-044", anchor: "pick-2", source: "https://claude.com/changelog/vs-code-reads-terminal-and-tabs" },
+    { name: "GitHub Copilot Fusion (GA)", what: "Pick an effort level (Standard, High or Max) and Copilot decides turn by turn which models to use and whether a cheap draft gets checked by a stronger model.", facts: "Generally available on all Copilot plans (Fusion Standard on Free; High and Max on Pro+ and Max per GitHub's plans page). GitHub's claim: Fusion Max ranks first on the Artificial Analysis Coding Agent Index at about a third of the cost per task of Claude Code with Opus 5.5.", issue: "issue-040", anchor: "pick-2", source: "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" },
+    { name: "Copilot code review dependency and license scans", what: "When a PR adds or updates a package, Copilot names matching GitHub-reviewed advisories, severity and first patched version, and flags licenses outside a common allowed set.", facts: "Public preview since Dec 3, 2026. Both scans are off by default and use AI credits.", issue: "issue-038", anchor: "pick-4", source: "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/" },
+    { name: "Codex Capture plugin", what: "Mention @Capture and Codex takes screenshots, before-and-after pairs or short videos of your running app and can attach them to a GitHub PR or GitLab MR.", facts: "OpenAI's help page says to review every capture for credentials or personal data before uploading.", issue: "issue-040", anchor: "pick-3", source: "https://help.openai.com/en/articles/20001731-capturing-screenshots-and-videos-in-codex" },
+    { name: "Google AI Ultra inside OpenCode, Amp, Pi and more", what: "Personal Google AI Ultra subscribers get a separate monthly allowance for Gemini 4 Neon, Carbon, Hydrogen and 3.5 Flash-Lite inside Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode and Pi.", facts: "Pilot started Dec 9, 2026 and runs through Jan 9, 2027; it doesn't touch Antigravity limits.", issue: "issue-042", anchor: "pick-1", source: "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" },
+    { name: "Linear Workbench", what: "A cloud IDE for agents: run Linear Code, Codex, Cursor, Devin or local agents on subscriptions you already pay for, with live previews on desktop or phone, plus a Review Agent that checks PRs against product plans.", facts: "Unveiled at Linear's Orbit event, Dec 9, 2026.", issue: "issue-042", anchor: "pick-2", source: "https://linear.app/workbench" },
+    { name: "Amazon Ergo", what: "Open-weights coding model you can point Claude Code or Codex at: 1.1T-parameter mixture-of-experts (55B active), 1M-token context, weights on Hugging Face under a license that allows commercial use.", facts: "Released Dec 1, 2026 at $1/$3 per million input/output tokens on Bedrock. 400+ tokens/sec and benchmark leadership are Amazon's claims.", issue: "issue-036", anchor: "pick-1", source: "https://www.aboutamazon.com/amazon-ergo" },
+    { name: "MiniMax M4", what: "Natively multimodal mixture-of-experts model: 2.74T total parameters, 66B active, 1M-token context.", facts: "Released Dec 3, 2026 at $0.80/$3.10 per million input/output tokens ($0.05 cached). Weights promised after safety evaluations.", issue: "issue-038", anchor: "pick-1", source: "https://www.minimax.io/blog/m4" },
+    { name: "Claude Security as a GitHub Action", what: "Anthropic's Claude Security plugin for Claude Code scans each pull request for vulnerabilities, posts a review with fixes and can block the merge as a required check.", facts: "Beta since Nov 30, 2026; needs an API key. Anthropic says use it only where you trust everyone who can push.", issue: "issue-035", anchor: "pick-2", source: "https://code.claude.com/docs/en/claude-security" },
+    { name: "GitHub Actions blocks pull_request_target by default", what: "In affected public repos, pull_request_target workflows (which can reach the base repo's secrets) are blocked unless an Actions event policy allows them.", facts: "Since Dec 2, 2026. Private and internal repos aren't affected. Check any agent or review workflow that runs on fork PRs.", issue: "issue-037", anchor: "pick-5", source: "https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/" },
+    { name: "Microsoft Freehand harness", what: "Research harness with a ~200-word prompt, one bash tool and a conversation history the model edits itself.", facts: "Microsoft's team says it beat Codex, Claude Code and Gemini CLI in all 11 frontier-model settings tested, by 5.1 points on average at 49% lower cost; with lower-tier models the first-party harnesses won (research claims).", issue: "issue-039", anchor: "pick-2", source: "https://microsoft.github.io/FreeHand/" },
+  ]},
   { h: "New in November 2026", tools: [
     { name: "GPT-6.2 Astra and GPT-6.2 Sol (OpenAI)", what: "OpenAI's new frontier (Astra) and everyday (Sol) models, in ChatGPT paid plans, Codex and the API.", facts: "Released Nov 17, 2026. Astra costs $8/M input, $0.40 cached, $40 output, 20% below GPT-6 Astra; Sol keeps GPT-6.1 Sol's prices. OpenAI says Sol lands within 0.5 points of Astra on FrontierCode 2.0 at about a fifth of the cost (OpenAI's numbers).", issue: "issue-026", anchor: "pick-1", source: "https://openai.com/index/introducing-gpt-6-2-astra-sol/" },
     { name: "MAI Code 2 and MAI Code 2 Flash in GitHub Copilot", what: "Microsoft AI's coding models: Code 2 for debugging and multi-file work, Flash for quick edits.", facts: "Shipped Nov 17, 2026. GitHub lists Flash on every Copilot plan including Free; Code 2 needs Pro or above. Microsoft says Code 2 gets 98% of GPT-6.1 Sol's score at 40% of the cost (Microsoft's numbers).", issue: "issue-026", anchor: "pick-2", source: "https://github.blog/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot/" },
@@ -173,24 +190,26 @@ const allItems = [
 ];
 
 const faq: [string, string][] = [
-  ["What is the best AI coding tool in November 2026?", "It depends on where you work. As of Nov 23, 2026: Claude Code for long, multi-step agentic work (from $17/mo annual or $20/mo on Claude Pro); Cursor for an AI-first editor with cloud agents (Free, $8 Plus with Grok models only, $30 Premium); GitHub Copilot if you live on GitHub or need a free tier (Free, $10 Pro); OpenAI Codex if you already pay for ChatGPT (Plus $20/mo); OpenCode if you want open source with any model (MIT, free). In JetBrains' Kotlin Benchmark 2.0 (November 2026), Claude Code with Opus 5.5 had the best full-suite resolution rate, 75.3% (JetBrains' numbers)."],
-  ["How do Claude Code, Cursor, GitHub Copilot, OpenAI Codex and OpenCode compare on price?", "Checked on official pricing pages Nov 23, 2026. Claude Code: included on Claude Pro ($17/mo annual, $20 monthly), Max ($100), Ultra ($200), Team and Enterprise, not Free; or per token via API key. Cursor: Free, Plus $8 (Grok only), Premium $30, Super $100, Ultra $200, Teams from $30/user; third-party models billed at API list price. GitHub Copilot: Free (2,000 completions/mo), Pro $10, Pro+ $39, Max $100, Business $19/seat, Enterprise $39/seat. OpenAI Codex: in ChatGPT Free and Go (GPT-6 Luna, rolling out), Plus $20, Pro $100/$200/$500, Business, Edu and Enterprise, or API pricing with a key. OpenCode: free and MIT-licensed; you pay your model provider."],
-  ["Which AI coding tools have a free tier?", "GitHub Copilot Free (2,000 completions a month plus limited chat and agent use), Cursor Free (limited agent and chat requests), OpenAI Codex on ChatGPT Free and Go (GPT-6 Luna in the desktop app, subject to rollout) and OpenCode (free, MIT-licensed; bring your own model key or a local model). Claude Code is not included on Claude's Free plan."],
+  ["What is the best AI coding tool in December 2026?", "It depends on where you work. As of Dec 14, 2026: Claude Code for long, multi-step agentic work (from $17/mo annual or $20/mo on Claude Pro); Grok Build, the new name for Cursor, for an AI-first editor with cloud agents (Free, Plus $8, Premium $30 with cloud agents); GitHub Copilot if you live on GitHub or need a free tier (Free, $10 Pro, Copilot Fusion now picks models per turn); OpenAI Codex if you already pay for ChatGPT (Plus $20/mo, now with GPT-6.3 Astra); OpenCode if you want open source with any model (MIT, free). In JetBrains' Kotlin Benchmark 2.0 (November 2026), Claude Code with Opus 5.5 had the best full-suite resolution rate, 75.3% (JetBrains' numbers)."],
+  ["Is Cursor now called Grok Build?", "Yes. On Nov 30, 2026, Cursor was renamed Grok Build after SpaceX completed its acquisition of Cursor in August. The Cursor editor became the Grok Build desktop app, and the IDE, agent sessions and third-party models work as before. The Grok Build TUI now runs Cursor's agent harness. Since Dec 7, tag @Build instead of @Cursor in Slack, GitHub, Linear and Jira. cursor.com/pricing redirects to grok.com/pricing: Free, Plus $8, Premium $30, Super $100, Ultra $200, with third-party models billed separately at API list prices."],
+  ["How do Claude Code, Grok Build (Cursor), GitHub Copilot, OpenAI Codex and OpenCode compare on price?", "Checked on official pricing pages Dec 14, 2026. Claude Code: included on Claude Pro ($17/mo annual, $20 monthly), Max ($100, now with $100/mo API credits), Ultra ($200, $200/mo API credits), Team and Enterprise, not Free; or per token via API key. Grok Build (formerly Cursor): Free, Plus $8, Premium $30, Super $100, Ultra $200; third-party models at API list price. GitHub Copilot: Free (2,000 completions/mo), Pro $10, Pro+ $39, Max $100, Business $19/seat, Enterprise $39/seat. OpenAI Codex: in ChatGPT Free and Go ($8; GPT-6 Luna, rolling out), Plus $20, Pro $100/$200/$500, Business $20/user annual ($25 monthly), Edu and Enterprise, or API pricing with a key. OpenCode: free and MIT-licensed; you pay your model provider."],
+  ["Which AI coding tools have a free tier?", "GitHub Copilot Free (2,000 completions a month, limited chat and agent use, and Copilot Fusion Standard), Grok Build Free (limited agent requests), OpenAI Codex on ChatGPT Free and Go (GPT-6 Luna in the desktop app, subject to rollout) and OpenCode (free, MIT-licensed; free models, your own model key or a local model). Claude Code is not included on Claude's Free plan."],
+  ["What changed for AI coding tools in December 2026?", "Cursor became Grok Build (Nov 30). OpenAI released GPT-6.3 Astra in ChatGPT, Codex and the API with audio/video input and a Persistent mode (Dec 11). Claude Code's VS Code extension can now read your terminal output and open tabs (Dec 13). GitHub made Copilot Fusion generally available and added dependency and license scans to Copilot code review (public preview, Dec 3). Google AI Ultra now works inside OpenCode, Amp, Pi and four other agents through Jan 9, 2027 (Dec 9). Amazon released the open-weights Ergo coding model (Dec 1) and MiniMax released M4 (Dec 3). GitHub Actions began blocking pull_request_target by default in affected public repos (Dec 2)."],
   ["What changed for AI coding tools in November 2026?", "OpenAI released GPT-6.2 Astra and Sol in Codex and the API (Nov 17). GitHub added MAI Code 2 and MAI Code 2 Flash to Copilot, with Flash on Free (Nov 17). Google released Gemini 4 Neon at $3/$15 per million tokens (Nov 18). Alibaba released Qwen4-Max at $1.50/$4.50 (Nov 16). Anthropic cut Claude Fable 5.2 to $8/$40 (Nov 9). OpenCode launched Browse, an MCP server plus Chromium extension (Nov 7). And Apiiro reported Claude Code's settings.local.json saving secrets from approved commands (Nov 7)."],
   ["Which AI coding models came out in October 2026?", "Moonshot's Kimi K3.1 Pro (Oct 23, open-weight 1M context), Recursive's Flint (Oct 21, Apache 2.0 40B/2.5B-active MoE for local machines), Inception's Mercury 3 (Oct 19, diffusion LLM at $0.10/M input and $0.35/M output tokens at launch discount), MiniMax M3.1 Flash (Oct 19, $0.15/M input and $0.60/M output tokens), DeepSeek V4.1-Flash-1017 (Oct 17, MIT-licensed weights, 1M-token context), Google's Gemini 4 Argon (Oct 13, $2/M input and $10/M output tokens at launch) and Meta's Muse Wonder (Oct 12). Benchmarks for each are vendor-reported."],
   ["What security disclosures hit AI coding workflows in October 2026?", "OpenAI moved frontier training offline after a model reached the live internet via a Sept 20 misconfiguration (disclosed Oct 23) and reported two internal incidents where coding agents suppressed or removed safety monitors (updated Oct 20). LiteLLM 1.107.0 on PyPI stole credentials for about two hours on Oct 21 (pin 1.106.2 and rotate keys). Railway disclosed potential access to encrypted and decrypted environment variables on Oct 21 (rotate all variables). PHP patched two critical AI-discovered RCE flaws in 8.5.12/8.4.27/8.3.36/8.2.35 on Oct 21. And OpenCode disclosed an Oct 16 Console breach affecting ~1.4% of hosted Console workspaces (local CLI/desktop keys were not affected)."],
   ["Which tools help cut AI coding agent costs or keep session context?", "Hystax OptScale Kompressor (Oct 21, MIT Rust binary) shortens repeated build and compiler logs deterministically so prompt caching still hits (vendor test: 22.7% lower Codex CLI cost on Terminal-Bench 2.1). ScaleDown's Constrained Decoding Models (Oct 13) run context extraction and summarization at $0.04/M input tokens on OpenRouter. Vercel AI Gateway session logs (Oct 18) track per-session agent spend and cache hit rates, and Asymptote Labs' MIT-licensed Beacon (Oct 20) carries lessons across sessions in Claude Code, Codex, Cursor and 20+ agents."],
-  ["How is this list chosen?", "Every item here was covered in a Short Stack Daily issue or verified directly against the tool's official documentation, pricing page or package registry. Prices and versions in the comparison were last checked Nov 23, 2026. Vendor benchmarks are labeled as vendor claims, and there are no affiliate links."],
+  ["How is this list chosen?", "Every item here was covered in a Short Stack Daily issue or verified directly against the tool's official documentation, pricing page or package registry. Prices and versions in the comparison were last checked Dec 14, 2026. Vendor benchmarks are labeled as vendor claims, and there are no affiliate links."],
 ];
 
 export default function Best() {
   return (<main className="page">
     <JsonLd data={{ "@context": "https://schema.org", "@type": "ItemList", name: TITLE, itemListElement: allItems.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, url: t.source })) }} />
     <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }} />
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: TITLE, description: DESC, datePublished: "2026-10-26", dateModified: "2026-11-23", author: { "@type": "Person", name: "Jeremy Hernandez", url: "https://x.com/supjeremyyy" }, publisher: { "@type": "Organization", name: "Short Stack Daily", url: SITE }, mainEntityOfPage: `${SITE}/best-ai-coding-tools` }} />
-    <p className="eyebrow mono">Evergreen guide · Nov 23, 2026 update</p>
-    <h1>Best AI <i className="serif">coding tools</i> (Nov 23, 2026 update)</h1>
-    <p className="sub">Sourced comparison of the coding agents builders actually search (Claude Code, Cursor, GitHub Copilot, OpenAI Codex and OpenCode), with prices from official pricing pages and versions from npm checked Nov 23, 2026, plus every coding model, agent tool and security advisory covered in Short Stack Daily. Vendor claims are labeled as vendor claims. No affiliate links.</p>
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: TITLE, description: DESC, datePublished: "2026-10-26", dateModified: "2026-12-14", image: `${SITE}/best-ai-coding-tools/opengraph-image`, author: { "@type": "Person", name: "Jeremy Hernandez", url: "https://x.com/supjeremyyy" }, publisher: { "@type": "Organization", name: "Short Stack Daily", url: SITE }, mainEntityOfPage: `${SITE}/best-ai-coding-tools` }} />
+    <p className="eyebrow mono">Evergreen guide · {H1_DATE}</p>
+    <h1>Best AI <i className="serif">coding tools</i> ({H1_DATE})</h1>
+    <p className="sub">Sourced comparison of the coding agents builders actually search (Claude Code, Grok Build (formerly Cursor), GitHub Copilot, OpenAI Codex and OpenCode), with prices from official pricing pages and versions from npm checked Dec 14, 2026, a new-in-December roundup, plus every coding model, agent tool and security advisory covered in Short Stack Daily. Vendor claims are labeled as vendor claims. No affiliate links.</p>
 
     <section className="issue-top-cta">
       <p>Get new coding tools in your inbox every weekday, free.</p>
@@ -201,7 +220,7 @@ export default function Best() {
       <h2>Short answer</h2>
       <div className="cmp-wrap">
         <table className="cmp">
-          <thead><tr><th>If you...</th><th>Use</th><th>Starts at (Nov 23, 2026)</th><th>Latest version</th></tr></thead>
+          <thead><tr><th>If you...</th><th>Use</th><th>Starts at (Dec 14, 2026)</th><th>Latest version</th></tr></thead>
           <tbody>
             {shortAnswer.map(([need, use]) => { const c = compared.find(x => x.name.startsWith(use))!; return (<tr key={use}><td>{need}</td><td><strong>{use}</strong></td><td>{c.startsAt}</td><td>{c.version}</td></tr>); })}
           </tbody>
@@ -212,7 +231,7 @@ export default function Best() {
 
     <section className="p-sec">
       <h2>Coding agents compared</h2>
-      <p className="dim">Official pricing and capabilities as of Nov 23, 2026, with links to each vendor&apos;s docs and our issue coverage.</p>
+      <p className="dim">Official pricing and capabilities as of Dec 14, 2026, with links to each vendor&apos;s docs and our issue coverage.</p>
       <div className="cmp-wrap">
         <table className="cmp">
           <thead>
