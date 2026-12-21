@@ -14,9 +14,9 @@ export default async function Prompts() {
     <p className="sub">Copy-paste prompts in 4 sections: {SECTIONS.map(s => `${s.prompts.length} for ${s.tag.toLowerCase()}`).join(", ")}. Replace the [brackets] with your details.</p>
     {!ok && <>
       <div className="gate">
-        <h2>Unlock all 50 free</h2>
-        <p>Subscribe and confirm your email; the confirm link unlocks this page in your browser. Already subscribed on another device? Enter your email again to get a fresh unlock link.</p>
-        <SignupForm compact />
+        <h2>Unlock all 50 free, plus 5 AI picks every weekday</h2>
+        <p>Subscribe and confirm your email; the confirm link unlocks this page in your browser, and you get 5 sourced AI picks every weekday at 7am MT. Already subscribed on another device? Enter your email again to get a fresh unlock link.</p>
+        <SignupForm compact placement="prompts_gate" />
       </div>
       <h3 className="mono">Preview: the first 3</h3>
     </>}

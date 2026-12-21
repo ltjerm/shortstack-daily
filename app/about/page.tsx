@@ -21,6 +21,6 @@ export default function About() {
     <p className="sub">Short Stack Daily turns the AI news firehose into five sourced picks you can actually try before your coffee gets cold.</p>
     <h2 className="h-sm">FAQ</h2>
     <dl className="faq">{faq.map(([q, a]) => (<div key={q}><dt>{q}</dt><dd>{a}</dd></div>))}</dl>
-    <section className="cta"><h2>Join the stack.</h2><SignupForm compact /></section>
+    <section className="cta"><h2>Join the stack.</h2><SignupForm compact placement="about_bottom" /></section>
   </main>);
 }
