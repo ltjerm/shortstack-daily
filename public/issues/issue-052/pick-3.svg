@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img"><rect width="1200" height="675" fill="#F4EEDF"/><g stroke-linejoin="round" stroke-linecap="round">
+<rect x="130" y="135" width="490" height="405" rx="24" fill="#0B0B0C" stroke="#0B0B0C" stroke-width="12"/>
+<rect x="130" y="135" width="490" height="68" rx="24" fill="#1F44F0" stroke="#0B0B0C" stroke-width="10"/>
+<rect x="130" y="176" width="490" height="27" fill="#1F44F0"/>
+<line x1="130" y1="203" x2="620" y2="203" stroke="#0B0B0C" stroke-width="10"/>
+<circle cx="178" cy="169" r="10" fill="#F4EEDF"/>
+<circle cx="214" cy="169" r="10" fill="#F4EEDF"/>
+<circle cx="250" cy="169" r="10" fill="#0B0B0C"/>
+<polyline points="195,280 245,322 195,364" fill="none" stroke="#F4EEDF" stroke-width="16"/>
+<line x1="278" y1="364" x2="365" y2="364" stroke="#1F44F0" stroke-width="16"/>
+<line x1="195" y1="425" x2="475" y2="425" stroke="#F4EEDF" stroke-width="12" opacity="0.55"/>
+<line x1="195" y1="472" x2="395" y2="472" stroke="#F4EEDF" stroke-width="12" opacity="0.35"/>
+<path d="M620 265 H755 L825 190 H900" fill="none" stroke="#0B0B0C" stroke-width="12"/>
+<path d="M620 338 H900" fill="none" stroke="#1F44F0" stroke-width="12"/>
+<path d="M620 412 H755 L825 485 H900" fill="none" stroke="#0B0B0C" stroke-width="12"/>
+<rect x="855" y="128" width="215" height="124" rx="18" fill="#1F44F0" stroke="#0B0B0C" stroke-width="10"/>
+<polygon points="942,162 942,218 994,190" fill="#F4EEDF"/>
+<rect x="855" y="276" width="215" height="124" rx="18" fill="#F4EEDF" stroke="#0B0B0C" stroke-width="10"/>
+<circle cx="962" cy="338" r="36" fill="#1F44F0" stroke="#0B0B0C" stroke-width="8"/>
+<rect x="855" y="424" width="215" height="124" rx="18" fill="#0B0B0C" stroke="#0B0B0C" stroke-width="10"/>
+<polygon points="962,452 1005,522 919,522" fill="#F4EEDF"/>
+</g></svg>

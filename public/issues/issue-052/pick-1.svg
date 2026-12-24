@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img"><rect width="1200" height="675" fill="#F4EEDF"/><g stroke-linejoin="round" stroke-linecap="round">
+<rect x="120" y="75" width="960" height="525" rx="28" fill="#0B0B0C" stroke="#0B0B0C" stroke-width="12"/>
+<path d="M295 410 A305 265 0 0 1 905 410" fill="none" stroke="#F4EEDF" stroke-width="12"/>
+<path d="M365 410 A235 205 0 0 1 835 410" fill="#1F44F0" fill-opacity="0.2" stroke="#1F44F0" stroke-width="8"/>
+<line x1="150" y1="410" x2="1050" y2="410" stroke="#F4EEDF" stroke-width="8"/>
+<path d="M240 462 Q390 444 540 462 T840 462 T990 462" fill="none" stroke="#F4EEDF" stroke-width="7" opacity="0.8"/>
+<path d="M290 508 Q440 490 590 508 T890 508" fill="none" stroke="#1F44F0" stroke-width="8"/>
+<path d="M390 548 Q510 534 630 548 T810 548" fill="none" stroke="#F4EEDF" stroke-width="6" opacity="0.55"/>
+<polygon points="505,195 570,290 505,365 440,290" fill="#1F44F0" stroke="#F4EEDF" stroke-width="9"/>
+<polygon points="505,195 570,290 505,290" fill="#F4EEDF" fill-opacity="0.28"/>
+<polygon points="695,195 760,290 695,365 630,290" fill="#F4EEDF" stroke="#1F44F0" stroke-width="9"/>
+<polygon points="695,195 760,290 695,290" fill="#1F44F0" fill-opacity="0.35"/>
+<polygon points="600,115 616,149 650,165 616,181 600,215 584,181 550,165 584,149" fill="#F4EEDF"/>
+<line x1="600" y1="215" x2="600" y2="410" stroke="#1F44F0" stroke-width="4" stroke-dasharray="10 10" opacity="0.7"/>
+</g></svg>
