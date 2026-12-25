@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img"><rect width="1200" height="675" fill="#F4EEDF"/><g stroke-linejoin="round" stroke-linecap="round">
+<rect x="130" y="510" width="940" height="68" rx="14" fill="#0B0B0C"/>
+<rect x="170" y="534" width="860" height="20" rx="8" fill="#1F44F0"/>
+<path d="M210 510 L210 290 A160 160 0 0 1 530 290 L530 510 Z" fill="#1F44F0" stroke="#0B0B0C" stroke-width="14"/>
+<circle cx="370" cy="275" r="56" fill="#F4EEDF" stroke="#0B0B0C" stroke-width="12"/>
+<rect x="670" y="135" width="320" height="375" rx="22" fill="#0B0B0C"/>
+<rect x="720" y="185" width="90" height="90" rx="12" fill="#F4EEDF"/>
+<rect x="850" y="185" width="90" height="90" rx="12" fill="#1F44F0"/>
+<rect x="720" y="315" width="220" height="44" rx="10" fill="#F4EEDF"/>
+<rect x="720" y="390" width="140" height="44" rx="10" fill="#1F44F0"/>
+<path d="M475 510 L475 380 A125 125 0 0 1 725 380 L725 510 Z" fill="#F4EEDF" stroke="#0B0B0C" stroke-width="14"/>
+<path d="M535 510 L535 405 A65 65 0 0 1 665 405 L665 510 Z" fill="#0B0B0C"/>
+<line x1="485" y1="210" x2="670" y2="210" stroke="#0B0B0C" stroke-width="10" stroke-dasharray="16 14"/>
+<circle cx="578" cy="210" r="20" fill="#1F44F0" stroke="#0B0B0C" stroke-width="8"/>
+</g></svg>
