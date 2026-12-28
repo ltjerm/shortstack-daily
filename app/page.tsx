@@ -106,8 +106,9 @@ export default function Home() {
       <div className="cta-inner" data-reveal>
         <p className="eyebrow mono">Join the stack</p>
         <h2 className="h-cta">Your daily stack,<br /><i className="serif">served.</i></h2>
-        <p className="lede">One email. Five picks. Every weekday at 7am MT.</p>
-        <SignupForm compact placement="home_bottom" />
+        {/* Site test started Dec 28, 2026: bottom-of-homepage CTA copy with its own placement (was "One email. Five picks. Every weekday at 7am MT." / home_bottom). */}
+        <p className="lede">Get five sourced AI picks every weekday at 7am MT, each with a step you can try in 10 minutes. Free, and you get 50 vibe-coding prompts when you confirm.</p>
+        <SignupForm compact placement="home_bottom_try" />
         <p className="fine mono"><span>Free</span><span>Double opt-in</span><span>Unsubscribe anytime</span></p>
       </div>
     </section>

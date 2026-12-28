@@ -33,7 +33,7 @@ export default async function IssuePage({ params }: { params: Promise<{ slug: st
     <a href="/archive" className="mono dim">← archive</a>
     <section className="issue-top-cta"><p className="mono"><b>Get 5 AI picks like these every weekday at 7am MT.</b> Free, plus 50 vibe-coding prompts when you confirm.</p><SignupForm compact placement="issue_top" /></section>
     <ShareBar url={url} text={`${issue.title}: ${lead} (5 AI picks, each with a 10-minute try-it step) via @supjeremyyy`} />
-    <IssueCard issue={issue} />
+    <IssueCard issue={issue} pageHeading />
     <ShareBar url={url} text={`${issue.title}: ${lead} (5 AI picks, each with a 10-minute try-it step) via @supjeremyyy`} />
     <Forward url={url} />
     {/* Site test started Dec 7, 2026: end-of-issue CTA copy with its own placement (was "Get tomorrow's in your inbox." / issue_bottom). */}
