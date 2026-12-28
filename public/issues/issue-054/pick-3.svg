@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img"><rect width="1200" height="675" fill="#F4EEDF"/><g stroke-linejoin="round" stroke-linecap="round">
+<rect x="290" y="70" width="500" height="560" rx="26" fill="#F4EEDF" stroke="#0B0B0C" stroke-width="16"/>
+<rect x="330" y="120" width="420" height="105" rx="14" fill="#1F44F0" opacity="1"/><rect x="330" y="245" width="420" height="105" rx="14" fill="#0B0B0C" opacity="0.85"/><rect x="330" y="370" width="420" height="105" rx="14" fill="#1F44F0" opacity="1"/><rect x="330" y="495" width="420" height="105" rx="14" fill="#0B0B0C" opacity="0.85"/>
+<circle cx="540" cy="172" r="30" fill="#F4EEDF"/>
+<polygon points="530,154 530,190 562,172" fill="#1F44F0"/>
+<rect x="850" y="90" width="22" height="520" rx="11" fill="#0B0B0C" opacity="0.18"/>
+<rect x="850" y="200" width="22" height="150" rx="11" fill="#1F44F0"/>
+<circle cx="861" cy="275" r="30" fill="#F4EEDF" stroke="#1F44F0" stroke-width="10"/>
+<path d="M150 200 L150 470" stroke="#0B0B0C" stroke-width="14"/>
+<polygon points="120,450 180,450 150,500" fill="#0B0B0C"/>
+<path d="M960 470 L960 200" stroke="#0B0B0C" stroke-width="14"/>
+<polygon points="930,220 990,220 960,170" fill="#0B0B0C"/>
+</g></svg>
