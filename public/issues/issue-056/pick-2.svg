@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img"><rect width="1200" height="675" fill="#F4EEDF"/><g stroke-linejoin="round" stroke-linecap="round">
+<rect x="200" y="260" width="460" height="290" rx="22" fill="#0B0B0C"/>
+<rect x="230" y="290" width="400" height="230" rx="10" fill="#1F44F0"/>
+<path d="M150 560 h560 l-40 40 h-480 Z" fill="#0B0B0C"/>
+<rect x="270" y="330" width="180" height="20" rx="10" fill="#F4EEDF" opacity="0.8"/>
+<rect x="270" y="370" width="260" height="20" rx="10" fill="#F4EEDF" opacity="0.6"/>
+<rect x="270" y="410" width="140" height="20" rx="10" fill="#F4EEDF" opacity="0.6"/>
+<path d="M300 220 C300 100, 560 100, 560 200 C560 260, 460 260, 440 210" fill="none" stroke="#1F44F0" stroke-width="20"/>
+<polygon points="415,230 445,180 470,232" fill="#1F44F0"/>
+<path d="M760 470 A200 200 0 0 1 1100 470" fill="none" stroke="#0B0B0C" stroke-width="22"/>
+<path d="M800 470 A160 160 0 0 1 1060 470" fill="none" stroke="#8FA2F7" stroke-width="12" stroke-dasharray="10 18"/>
+<line x1="930" y1="470" x2="1060" y2="350" stroke="#1F44F0" stroke-width="18"/>
+<circle cx="930" cy="470" r="26" fill="#0B0B0C"/>
+</g></svg>
