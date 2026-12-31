@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img"><rect width="1200" height="675" fill="#F4EEDF"/><g stroke-linejoin="round" stroke-linecap="round">
+<circle cx="300" cy="330" r="220" fill="#8FA2F7" opacity=".35"/>
+<rect x="145" y="215" width="310" height="260" rx="70" fill="#1F44F0" stroke="#0B0B0C" stroke-width="14"/>
+<path d="M300 215V140" stroke="#0B0B0C" stroke-width="14"/><circle cx="300" cy="125" r="23" fill="#0B0B0C"/>
+<circle cx="235" cy="320" r="26" fill="#F4EEDF"/><circle cx="365" cy="320" r="26" fill="#F4EEDF"/>
+<path d="M245 400H355" stroke="#F4EEDF" stroke-width="16"/>
+<path d="M490 150h190a35 35 0 0 1 35 35v70a35 35 0 0 1-35 35h-110l-45 40v-40h-35a35 35 0 0 1-35-35v-70a35 35 0 0 1 35-35z" fill="#F4EEDF" stroke="#0B0B0C" stroke-width="12"/>
+<path d="M465 390h155a25 25 0 0 1 25 25v45a25 25 0 0 1-25 25h-75l-35 30v-30h-45a25 25 0 0 1-25-25v-45a25 25 0 0 1 25-25z" fill="#1F44F0" stroke="#0B0B0C" stroke-width="10"/>
+<g transform="translate(885 320) rotate(35)">
+<path d="M-90 70L-180 190L-80 155Z M90 70L180 190L80 155Z" fill="#1F44F0" stroke="#0B0B0C" stroke-width="12"/>
+<path d="M-55 165Q0 300 55 165Z" fill="#1F44F0"/>
+<path d="M0 -245C130 -130 125 65 85 165H-85C-125 65 -130 -130 0 -245Z" fill="#0B0B0C"/>
+<circle cx="0" cy="-65" r="55" fill="#F4EEDF"/><circle cx="0" cy="-65" r="30" fill="#1F44F0"/>
+<path d="M-85 105H85" stroke="#F4EEDF" stroke-width="12"/>
+</g>
+</g></svg>

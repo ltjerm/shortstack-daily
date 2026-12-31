@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img"><rect width="1200" height="675" fill="#F4EEDF"/><g stroke-linejoin="round" stroke-linecap="round">
+<path d="M-20 570C250 570 260 390 480 365S850 300 870 175S1010 60 1230 60" fill="none" stroke="#0B0B0C" stroke-width="250"/>
+<path d="M-20 570C250 570 260 390 480 365S850 300 870 175S1010 60 1230 60" fill="none" stroke="#F4EEDF" stroke-width="10" stroke-dasharray="40 35"/>
+<g transform="translate(570 335) rotate(-13)">
+<rect x="-205" y="15" width="105" height="100" rx="25" fill="#0B0B0C" stroke="#F4EEDF" stroke-width="8"/>
+<rect x="110" y="15" width="105" height="100" rx="25" fill="#0B0B0C" stroke="#F4EEDF" stroke-width="8"/>
+<path d="M-225 45L-210 -35Q-200 -65 -145 -70L-85 -160Q-70 -180 -35 -180H85Q120 -180 140 -150L205 -65Q250 -55 255 -10V65H-225Z" fill="#1F44F0" stroke="#F4EEDF" stroke-width="10"/>
+<path d="M-110 -75L-55 -145H10V-75Z M35 -145H100L155 -75H35Z" fill="#F4EEDF"/>
+<circle cx="225" cy="0" r="16" fill="#F4EEDF"/>
+</g>
+<g transform="translate(280 220) scale(1)"><path d="M-18 -105H18L48 0H-48Z" fill="#1F44F0" stroke="#0B0B0C" stroke-width="10"/><path d="M-29 -65H29L36 -40H-36Z" fill="#F4EEDF"/><rect x="-68" y="-5" width="136" height="25" rx="10" fill="#0B0B0C"/></g><g transform="translate(450 130) scale(0.7)"><path d="M-18 -105H18L48 0H-48Z" fill="#1F44F0" stroke="#0B0B0C" stroke-width="10"/><path d="M-29 -65H29L36 -40H-36Z" fill="#F4EEDF"/><rect x="-68" y="-5" width="136" height="25" rx="10" fill="#0B0B0C"/></g><g transform="translate(925 565) scale(1)"><path d="M-18 -105H18L48 0H-48Z" fill="#1F44F0" stroke="#0B0B0C" stroke-width="10"/><path d="M-29 -65H29L36 -40H-36Z" fill="#F4EEDF"/><rect x="-68" y="-5" width="136" height="25" rx="10" fill="#0B0B0C"/></g><g transform="translate(1070 405) scale(0.8)"><path d="M-18 -105H18L48 0H-48Z" fill="#1F44F0" stroke="#0B0B0C" stroke-width="10"/><path d="M-29 -65H29L36 -40H-36Z" fill="#F4EEDF"/><rect x="-68" y="-5" width="136" height="25" rx="10" fill="#0B0B0C"/></g></g></svg>
