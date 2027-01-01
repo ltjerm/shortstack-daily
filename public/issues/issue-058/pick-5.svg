@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img"><rect width="1200" height="675" fill="#F4EEDF"/><g stroke-linejoin="round" stroke-linecap="round">
+<path d="M100 190L390 125L650 190L920 120L1110 170V565L920 525L650 590L390 530L100 585Z" fill="#F4EEDF" stroke="#0B0B0C" stroke-width="14"/>
+<path d="M390 125L650 190V590L390 530Z" fill="#8FA2F7"/>
+<path d="M920 120L1110 170V565L920 525Z" fill="#8FA2F7"/>
+<path d="M100 190L390 125L650 190L920 120L1110 170V565L920 525L650 590L390 530L100 585Z" fill="none" stroke="#0B0B0C" stroke-width="14"/>
+<path d="M175 490C260 360 300 480 370 410S390 260 470 270" fill="none" stroke="#0B0B0C" stroke-width="10" stroke-dasharray="14 18"/>
+<path d="M820 340V190H790V125H825V155H855V125H890V155H920V125H955V190H925V340Z M925 340V235H1035V340Z M930 235H1035" fill="#0B0B0C"/>
+<path d="M970 270V215H1035V235" fill="none"/>
+<path d="M850 340V285a22 22 0 0 1 44 0V340" fill="#F4EEDF"/>
+<path d="M925 340V250H950V220H980V250H1010V220H1040V340Z" fill="#0B0B0C"/>
+<g transform="translate(540 350)">
+<path d="M0 -245L220 -125V130L0 250L-220 130V-125Z" fill="#1F44F0" stroke="#0B0B0C" stroke-width="16"/>
+<path d="M0 -245L-135 115H135Z M-220 -125L-65 -55 M220 -125L65 -55 M-220 -125L-135 115L-220 130 M220 -125L135 115L220 130 M-135 115L0 250L135 115 M-220 130L0 250L220 130" fill="none" stroke="#0B0B0C" stroke-width="9" opacity=".65"/>
+<path d="M0 -130L140 115H-140Z" fill="#F4EEDF" stroke="#0B0B0C" stroke-width="12"/>
+<path d="M0 -245V-130 M-140 115L-65 -55" stroke="#0B0B0C" stroke-width="0"/>
+<path d="M0 -55L22 -8L73 -3L34 30L46 80L0 53L-46 80L-34 30L-73 -3L-22 -8Z" fill="#1F44F0"/>
+</g>
+<g transform="translate(180 330) rotate(-15)">
+<rect x="-85" y="-85" width="170" height="170" rx="28" fill="#0B0B0C" stroke="#F4EEDF" stroke-width="8"/>
+<circle cx="-40" cy="-40" r="14" fill="#F4EEDF"/><circle cx="40" cy="-40" r="14" fill="#F4EEDF"/><circle cx="0" cy="0" r="14" fill="#F4EEDF"/><circle cx="-40" cy="40" r="14" fill="#F4EEDF"/><circle cx="40" cy="40" r="14" fill="#F4EEDF"/>
+</g>
+<g transform="translate(965 465) rotate(18)">
+<rect x="-70" y="-70" width="140" height="140" rx="24" fill="#0B0B0C" stroke="#F4EEDF" stroke-width="8"/>
+<circle cx="-30" cy="-30" r="13" fill="#F4EEDF"/><circle cx="30" cy="30" r="13" fill="#F4EEDF"/>
+</g>
+</g></svg>
